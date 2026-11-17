@@ -3,7 +3,7 @@
 For first-time installation, follow the [numbered README steps](../README.md#start-here).
 Prepare original files and dependencies first, build next, then copy only the generated
 installation to the SD card. Commands with `^` use Windows **cmd.exe**, not PowerShell.
-Other years and the separate Android ports are linked in the [series index](../README.md#other-magic--duels-ports-for-nintendo-switch).
+Other Xbox 360 years are linked in the [series index](../README.md#other-magic--duels-ports-for-nintendo-switch).
 
 `install/install.py` runs these steps for you. This page is the explanation, for when a step fails or when you want to
 run them by hand.
@@ -81,7 +81,7 @@ cmake --build <work>\out\host --target rexglue
 A folder with the four trees `app/thirdparty/` needs: `plume` (MIT), `uam` (zlib/MIT), `imgui` (MIT) and
 `reblue-XenosRecomp` (MIT, Renut's version). The installer junction/copies it into `<work>/app/thirdparty`.
 
-### The NRO icon (`--icon <imagen>`)
+### The NRO icon (`--icon <image>`)
 
 A 256x256 JPEG or PNG of yours. The installer copies it to `<work>/out/icon.jpg`, which is where `app/CMakeLists.txt`
 looks for it before configuring the NRO. Without `--icon` (and with no `app/icon.jpg` in the tree) the NRO is built
@@ -93,7 +93,7 @@ Translating the game's shaders for the console needs three host programs, built 
 
 | Program | Where it goes | How |
 |---|---|---|
-| `spirv-cross.exe` | `<work>/out/deko3d_tools/spirv-cross-build/` | `bash tools/deko3d_build_tools.sh [fuente de SPIRV-Cross]` (Apache-2.0) |
+| `spirv-cross.exe` | `<work>/out/deko3d_tools/spirv-cross-build/` | `bash tools/deko3d_build_tools.sh [SPIRV-Cross source]` (Apache-2.0) |
 | `uam.exe` | `<work>/out/deko3d_tools/uam-build/` | same script (uam, from `app/thirdparty/uam`) |
 | `XenosRecomp.exe` | `<work>/out/pc/xenos_recomp/build/XenosRecomp/` | a PC configure of `app/`: `cmake --preset win-pc` in `<work>/app`, then `cmake --build <work>\out\pc --target renut_xenos_recomp` (`thirdparty/reblue-XenosRecomp` is an ExternalProject) |
 
