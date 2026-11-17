@@ -1,0 +1,175 @@
+# Overrides de Magic 2009 (DotP 2009 XBLA, title 58410860, XDK 2.0.7645) con el Title Update #3 (0.0.4.3),
+# para el codegen de nx/app/mtg09_manifest.toml (el SDK aplica game/default.xexp solo, por estar junto al .xex).
+# Las direcciones salen de la imagen ya actualizada (work/tu_image.bin). Las entradas de mas abajo vienen de
+# port/mtg09_funcs.toml y port/mtg09_funcs_auto.toml, que estan en direcciones del xex SIN actualizar
+# (0.0.1.3, work/default.img): se tradujeron con tools/tu_dir.py (tools/overrides_t1.py) y sus comentarios se
+# copiaron tal cual, asi que las direcciones que citan ahi son las del xex sin actualizar. El comentario de
+# cada entrada dice como se tradujo: "funcion" es una pareja de la imagen, "ventana" / "dato vecinos" son
+# inferidas porque el codigo de alrededor cambio en el Title Update.
+#
+# setjmp / longjmp, por forma (como en Bejeweled 3 / Peggle / el port del 2012), buscadas con
+# tools/tu_setjmp.py en work/tu_image.bin:
+#   setjmp 0x8291FB00: carga del word de enganche 0x82DDD158, lo compara con 0 y salta por el contador si no lo es;
+#     despues guarda el registro de enlace, el de condicion y los flotantes 14 y 15 en el buffer (no esta en .pdata)
+#   longjmp 0x82921FB0: mflr r0, stwu r1,-0x50(r1), lwz r0,0x138(r3) (312), mr r7,r3, ... lfd f14,0(r7)...
+setjmp_address = 0x8291FB00
+longjmp_address = 0x82921FB0
+
+[functions]
+
+# --- primer arranque en PC (work/deepseek_t2.md), 2009-11-09 ---
+# "Call to invalid or unregistered function at guest address 0x82BA63F0": la tabla de inicializadores
+# estaticos del CRT (palabra en 0x82C10104, entre otras funciones ya registradas) llama a 0x82BA63F0, que
+# es una funcion propia (lis/stw.../blr, 0x82BA63F0-0x82BA6464) que .pdata no cubre: queda dentro del rango
+# de la vecina 0x82BA63E0 (16 bytes, termina en "bl 0x82B50EC8"). Sin tamano: acaba en la siguiente funcion
+# registrada (0x82BA6468).
+"0x82BA63F0" = { }
+
+# --- a mano (port/mtg09_funcs.toml; ver ../BITACORA.md) ---
+# Funciones que el analisis de ReXGlue no encuentra solo (verificadas con
+# tools/xexdump.py dis work/default.img <desde> <hasta>). 'end' es exclusivo.
+# Hoja sin prologo, objetivo del salto de cola "b 0x8275F468" en 0x82769330.
+"0x82801D20" = { end = 0x82801D40 }  # original 0x8275F468: funcion
+# Funciones que comparten su salida "li r3,0; blr" con la vecina siguiente.
+# Esa vecina (sub_822F5C48, sub_823CF0CC) salta hacia atras a la salida, cosa que
+# ReXGlue no admite: esas dos estan reescritas a mano en src/fixes.cpp.
+# Funciones que caen dentro de la siguiente (el compilador las dejo contiguas sin blr,
+# con trampolin "bl sub_8287FC20" delante). ReXGlue emite un "goto loc_..." a la vecina;
+# cortandolas aqui se evita el goto roto (el trampolin salta a la vecina por su cuenta).
+# --- codegen 1 de esta base (work/codegen_t1.log), direcciones ya de la imagen actualizada ---
+# "b 0x827BC130 from 0x827BA39C - target not in any function": es un trampolin de 4 bytes
+# (b 0x827B9EC8) pegado a relleno 0 y a la funcion siguiente (0x827BC138, mflr r12); el salto de cola
+# lo deja como funcion propia.
+"0x827BC130" = { end = 0x827BC134 }
+# "b 0x827AA228 from 0x827AA234 - target not in any function": 0x827AA228 es un thunk de ajuste de
+# 12 bytes (addi r3,r3,8; b 0x827A8BB0) y la vecina 0x827AA230 es otro (addi r3,r3,-8; b 0x827AA228),
+# por eso no cae en .pdata. Se corta antes de la vecina.
+"0x827AA228" = { end = 0x827AA230 }
+# --- codegen 2 (work/codegen_t1_iter2.log), los dos "Unresolved conditional branch" ---
+# Salidas compartidas "li r3,0; blr" que el analisis deja fuera de toda funcion y a las que salta hacia
+# atras el codigo siguiente (el mismo caso que 0x822F5C30 / 0x823CF0B8 en el port; aqui basta con
+# declararlas, porque la funcion que salta solo usa la salida como retorno). El .xexp las dejo asi:
+#   0x82367854 salta si cr6 es igual a 0x82367858 ; alli se pone r3 a 0 y se vuelve ; 0x8236786C repite el mismo salto
+#   0x8244F3B8 salta si cr6 es igual a 0x8244F3BC ; alli se pone r3 a 0 y se vuelve ; 0x8244F3D8 repite el mismo salto
+"0x82367858" = { end = 0x82367860 }
+"0x8244F3BC" = { end = 0x8244F3C4 }
+# --- funciones que caen en la vecina (codegen 3: "goto loc_..." a una etiqueta que solo esta en la
+# funcion siguiente, el fallo de compilacion que arreglo el port con 'end'; ver ../BITACORA.md) ---
+# Las dos acaban en "li r4,0; li r3,0; bl 0x8291B5F0" sin blr, les siguen 8 bytes de relleno y despues
+# la funcion siguiente, que empieza igual; el analisis se las tragaba enteras (su cuerpo duplicado).
+# 'end' = el final de .pdata de la propia funcion, que es donde empieza el relleno.
+"0x821F4158" = { end = 0x821F4204 }  # .pdata 172 bytes; vecina 0x821F420C
+"0x82218888" = { end = 0x82218934 }  # .pdata 172 bytes; vecina 0x8221893C
+# --- punteros a codigo fuera de toda funcion (port/mtg09_funcs_auto.toml, de tools/buscar_funciones.py + tools/limpiar_candidatos.py) ---
+# Generado por tools/buscar_funciones.py: punteros a codigo fuera de
+# toda funcion. Tamano 0 = ReXGlue calcula el final.
+"0x8224DF08" = { }  # original 0x821F5F78: ventana (pred exacta)
+"0x8224DF18" = { }  # original 0x821F5F88: ventana (pred exacta)
+"0x8224DF28" = { }  # original 0x821F5F98: ventana (pred exacta)
+"0x8224DF38" = { }  # original 0x821F5FA8: ventana (pred exacta)
+"0x8224DF98" = { }  # original 0x821F6008: ventana (pred exacta)
+"0x8224DFB8" = { }  # original 0x821F6018: ventana (pred +10)
+"0x8224DFC8" = { }  # original 0x821F6028: ventana (pred +10)
+"0x8224DFD8" = { }  # original 0x821F6038: ventana (pred +10)
+"0x82260500" = { }  # original 0x822152E8: funcion~sin_pdata
+"0x822B5EA0" = { }  # original 0x8225B468: ventana (pred exacta)
+"0x8234CD28" = { }  # original 0x822E3138: ventana (pred exacta)
+"0x8234CD60" = { }  # original 0x822E3170: ventana (pred exacta)
+"0x825470BC" = { }  # original 0x824CC5A4: ventana (pred exacta)
+"0x825B7358" = { }  # original 0x82528930: funcion
+"0x825EED10" = { }  # original 0x8256CA50: funcion
+"0x825EED00" = { }  # original 0x8256CA60: funcion
+"0x825EEFD0" = { }  # original 0x8256CDE8: funcion
+"0x825EEFF8" = { }  # original 0x8256CE10: funcion
+"0x825EF020" = { }  # original 0x8256CE38: funcion
+"0x825EF048" = { }  # original 0x8256CE60: funcion
+"0x825EF478" = { }  # original 0x8256D290: funcion
+"0x825EF498" = { }  # original 0x8256D2B0: ventana (pred exacta)
+"0x825EF4A8" = { }  # original 0x8256D2C0: ventana (pred exacta)
+"0x825EF4B8" = { }  # original 0x8256D2D0: ventana (pred exacta)
+"0x825EF4C8" = { }  # original 0x8256D2E0: ventana (pred exacta)
+"0x825EF4D8" = { }  # original 0x8256D2F0: ventana (pred exacta)
+"0x825EF4E8" = { }  # original 0x8256D300: ventana (pred exacta)
+"0x825EF4F8" = { }  # original 0x8256D310: ventana (pred exacta)
+"0x825EF508" = { }  # original 0x8256D320: ventana (pred exacta)
+"0x82643920" = { }  # original 0x825AF4F8: funcion
+"0x82648BB0" = { }  # original 0x825C6D20: funcion
+"0x826C6BB8" = { }  # original 0x8264D0F8: ventana (pred exacta)
+"0x8274BF30" = { }  # original 0x826D08B0: funcion
+"0x82793758" = { }  # original 0x82717C78: funcion~sin_pdata
+"0x827FC0D8" = { }  # original 0x8275A350: ventana (pred exacta)
+"0x82809E88" = { }  # original 0x82766158: funcion~sin_pdata
+"0x82832B30" = { }  # original 0x8278ECE8: funcion
+"0x8283A728" = { }  # original 0x82798EC0: funcion
+"0x8283C9A0" = { }  # original 0x82798EE0: funcion
+"0x8283C9C0" = { }  # original 0x82798F00: funcion
+"0x8283CB50" = { }  # original 0x827990A0: funcion
+"0x8283CB70" = { }  # original 0x827990C0: funcion
+"0x8283CB90" = { }  # original 0x827990E0: funcion
+"0x8283CBB0" = { }  # original 0x82799100: funcion
+"0x8283CBD0" = { }  # original 0x82799120: funcion
+"0x8283CBF0" = { }  # original 0x82799140: funcion
+"0x8283CC10" = { }  # original 0x82799160: funcion
+"0x8283CC30" = { }  # original 0x82799180: funcion
+"0x8283CC50" = { }  # original 0x827991A0: funcion
+"0x8283CC70" = { }  # original 0x827991C0: funcion
+"0x8283E4E0" = { }  # original 0x8279A9F8: ventana (pred exacta)
+"0x8284AD78" = { }  # original 0x827A7518: funcion
+"0x82911728" = { }  # original 0x82875EB8: funcion
+
+# --- funciones sin .pdata alcanzadas por tablas virtuales (2026-11-09: vecinas de funciones registradas, tras blr/bctr/b) ---
+"0x825457A0" = { }
+"0x82546F44" = { }
+"0x82679FB8" = { }
+"0x8267CCA0" = { }
+"0x8267CCDC" = { }
+"0x8267D720" = { }
+"0x8267D880" = { }
+"0x82697C6C" = { }
+"0x82697C7C" = { }
+"0x8274BEE0" = { }
+"0x827A7F68" = { }
+"0x827AF578" = { }
+"0x827AF588" = { }
+"0x827B4380" = { }
+"0x827B4388" = { }
+"0x827B4390" = { }
+"0x827B43A8" = { }
+"0x827B43C0" = { }
+"0x827B4648" = { }
+"0x827B4650" = { }
+"0x827B4660" = { }
+"0x827B4668" = { }
+"0x827B85F8" = { }
+"0x827B9238" = { }
+"0x827B9EB8" = { }
+"0x827BCBB8" = { }
+"0x827C62B0" = { }
+"0x827C8C88" = { }
+"0x827CB790" = { }
+"0x827F5F78" = { }
+"0x8280C4B0" = { }
+"0x82830814" = { }
+"0x82830B80" = { }
+"0x82830C24" = { }
+"0x82830E8C" = { }
+"0x82831134" = { }
+"0x82831694" = { }
+"0x82831BDC" = { }
+"0x82831C4C" = { }
+"0x82831D2C" = { }
+"0x82831FCC" = { }
+"0x82832338" = { }
+"0x82853480" = { }
+"0x82919AF4" = { }
+"0x8291A538" = { }
+"0x8291C504" = { }
+"0x82924440" = { }
+"0x8292445C" = { }
+"0x829245B8" = { }
+"0x82924954" = { }
+"0x82924A94" = { }
+"0x82925154" = { }
+"0x82931240" = { }
+"0x829317FC" = { }
+"0x829332FC" = { }

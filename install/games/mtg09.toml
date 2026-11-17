@@ -1,0 +1,514 @@
+# Magic 2009 (Xbox 360 XBLA, title 58410860) for this port's installer: which of your files are
+# needed, with which SHA256, and which port-specific steps are applied to your data. None of this is game
+# material: the hashes only check that your copy is the one the port expects, and the recipes are operations
+# of ours on data that does not leave your machine.
+
+schema = 1
+id = "mtg09"
+name = "Magic: The Gathering - Duels of the Planeswalkers"
+title_id = "58410860"
+nro = "mtg09.nro"
+sd_folder = "mtg09"
+pack_name = "game_root"
+sdk_min = "0.10.0"
+
+# The code generator (ReXGlue) and the profile it was generated with, for the port's [enhancements] line.
+codegen_manifest = "mtg09_manifest.toml"
+codegen_profile = "optimised+perf"
+codegen_env = ["REX_MAX_JUMP_TABLE_ENTRIES=4096"]
+
+# The Xenos shaders come from the executable image the code generator leaves at out/default_image.bin
+# (tools/renut_shader_dump.py); the executable's containers are whole in there.
+shader_source = "image"
+
+# The Update001.wad built by step 4 (Title Update #3 + your PC copy). It is only a warning: if your PC version
+# is a different one, the WAD comes out different and the installer says so and continues.
+update001_size = 130828304
+update001_sha256 = "a018e6551a81a7a93a65b4c2a18a02ae4b6dc153ba5deef151c1f83eb60ac50e"
+
+# ---------------------------------------------------------------- files of your copy (--data folder)
+
+[[required]]
+file = "0001.png"
+size = 9563
+sha256 = "254cd8f601eae636acd31e44f4354440c56b09cca36db0c18db2a0d57bd16ec6"
+info = "loading screen illustration 1"
+
+[[required]]
+file = "0002.png"
+size = 10808
+sha256 = "838e9a1f1f68b77d6b8c5c65d3120334c8d45068cae509f4770406f40514a872"
+info = "loading screen illustration 2"
+
+[[required]]
+file = "0003.png"
+size = 11074
+sha256 = "080a427bc20fed2a2d67bf4e43fe6c111449e2b4adb5504644b723aba5329e16"
+info = "loading screen illustration 3"
+
+[[required]]
+file = "0004.png"
+size = 7203
+sha256 = "584c66e4105aceb56328d5b9d936a0b5822da27696b1bd8feaacd978b411e8e1"
+info = "loading screen illustration 4"
+
+[[required]]
+file = "0005.png"
+size = 10698
+sha256 = "3a9b92e72b47bdf539dc99732e247ff42566e856dae5f0b3f3ba0ac00398b134"
+info = "loading screen illustration 5"
+
+[[required]]
+file = "0006.png"
+size = 10399
+sha256 = "289a6275b1fb23704a7524fb09b19e3b862719e85af3092a538a80b71ab5de24"
+info = "loading screen illustration 6"
+
+[[required]]
+file = "0007.png"
+size = 10766
+sha256 = "b273ee1e4b1bab19f1ec6bf1783db6b3a6c4cf135ecdbe88c405562ca37befe3"
+info = "loading screen illustration 7"
+
+[[required]]
+file = "0008.png"
+size = 10309
+sha256 = "25271182816c159016c403cce129d68561a1eba106a436fc65209791a05985e9"
+info = "loading screen illustration 8"
+
+[[required]]
+file = "0009.png"
+size = 8794
+sha256 = "c9fd3959f3ec333f8ef6e73a62f4cc02edb01e00492a2ac89e021865ea96b1c5"
+info = "loading screen illustration 9"
+
+[[required]]
+file = "0010.png"
+size = 10241
+sha256 = "c7e610da4c58fcfccca1bd028815ef31bc189b5240a27a2214fb9db0f64f3f67"
+info = "loading screen illustration 10"
+
+[[required]]
+file = "0011.png"
+size = 11284
+sha256 = "6c19c6d7f59c06dd27171762e1eb4e20e5e005ae1e1150f8f0922d02128927cf"
+info = "loading screen illustration 11"
+
+[[required]]
+file = "0012.png"
+size = 10213
+sha256 = "dd47dd569ab7ecb4ef66ab5ea3fb325d17a2c39943701a0189ea532570cb1e50"
+info = "loading screen illustration 12"
+
+[[required]]
+file = "ArcadeInfo.xml"
+size = 9040
+sha256 = "7825e54a95c90ab58eae5f808b8a4b926c5f1ea6fa920a198847d2c1df39c17c"
+info = "the arcade game's card"
+
+[[required]]
+file = "background.png"
+size = 2292282
+sha256 = "4bf72186ddd15fae52ea0cba7c66c4002f6a3aa96e99e91cab4d4606d04add7f"
+info = "the console menu background"
+
+[[required]]
+file = "BoxArt.png"
+size = 634777
+sha256 = "cd78b9705f73d514b8dfa063f0882c3bb5a4482e90e3cc138c22942022496c27"
+info = "la caratula"
+
+[[required]]
+file = "data.wad"
+size = 183072624
+sha256 = "004e60542d4666af9c06865119cb050b8a81b24bc6fd22eec8fcf10f468dc416"
+info = "the game data: menus, cards, art and sound"
+
+[[required]]
+file = "default.xex"
+size = 12464128
+sha256 = "4700b72f9ac597ca783ffdf3abda9eb73854ef498780b3d24c2e0eea1358c1b6"
+info = "the game executable (the one of your XBLA copy of title 58410860)"
+
+[[required]]
+file = "GamerPic_1L.png"
+size = 10303
+sha256 = "c46fd4be9c6d2287d8aeca00dd6bcd62d43f21f57253bb83b2ace230f4136a01"
+info = "the file GamerPic_1L.png of your copy"
+
+[[required]]
+file = "GamerPic_1S.png"
+size = 3018
+sha256 = "dce5abd49fd2bf4a07af3d97c2bcb5691c1e9a56b04b1f5fd478e9b37bd27dcd"
+info = "the file GamerPic_1S.png of your copy"
+
+[[required]]
+file = "GamerPic_2L.png"
+size = 9847
+sha256 = "383b317603fb479ead7b100b5be12c36cad241cca4c42a703c5477077d3b8140"
+info = "the file GamerPic_2L.png of your copy"
+
+[[required]]
+file = "GamerPic_2S.png"
+size = 2781
+sha256 = "814afef9cad27aad3f1ca4cbe50f7075a4781f4c041111b456313d4d53543399"
+info = "the file GamerPic_2S.png of your copy"
+
+[[required]]
+file = "Ratings.png"
+size = 3843
+sha256 = "6fd8a2dd19deba5c3ba761b040b75f2b9ad18550855279837018beb3ce5083a0"
+info = "las calificaciones por edad"
+
+[[required]]
+file = "Rating_CERO_A.png"
+size = 5769
+sha256 = "93ab7f9299f02bb6f17aa4edfe0df1a0145c76cd539bcfb1734c8158006c1657"
+info = "the file Rating_CERO_A.png of your copy"
+
+[[required]]
+file = "Rating_GRB_ALL.png"
+size = 4542
+sha256 = "a96a42327b2c3463db5f70a5363eee7f57e2df34492dbefa251e9c4b333ed705"
+info = "the file Rating_GRB_ALL.png of your copy"
+
+[[required]]
+file = "Rating_OFLC.png"
+size = 1122
+sha256 = "d725cc976bfe14b7754983110ef6e145a2be79b2aa3796dcde4b1b99f6f88462"
+info = "the file Rating_OFLC.png of your copy"
+
+[[required]]
+file = "Rating_PEGI_6.png"
+size = 14026
+sha256 = "eb5da829416e6e044f53dc3da68bfe54683c86f156340d7a2fcbaf006e841da2"
+info = "the file Rating_PEGI_6.png of your copy"
+
+[[required]]
+file = "Rating_PEGI_7.png"
+size = 14208
+sha256 = "e149d35f27d077ed1e7f78b09b45e27c36247b9728fe6479cf236d77115aab6c"
+info = "the file Rating_PEGI_7.png of your copy"
+
+[[required]]
+file = "Rating_USK_A.png"
+size = 1864
+sha256 = "0e3a4eee863efe9474ba9f6f5b1a478c964df1a41c24fbdf582d7b1268727e16"
+info = "the file Rating_USK_A.png of your copy"
+
+[[required]]
+file = "title.png"
+size = 75799
+sha256 = "7acfba21fd624f9a18e0784fdb34a9aa69e2a5870b433b89067b3ce2e43e5b8d"
+info = "the start screen title"
+
+[[required]]
+file = "title64.png"
+size = 3526
+sha256 = "b245dba37685c8deaa8bf4a3e8fbf97e642578597eb736203fe957e784471bea"
+info = "el titulo pequeno"
+
+[[required]]
+file = "Movies/intro_E.wmv"
+size = 11190051
+sha256 = "2121c4acfb3a92c456689b122a4d2bbcfc822f9ef91cd846e9d7101a19570f7c"
+info = "el video de introduccion (E)"
+
+[[required]]
+file = "Movies/intro_E_R.wmv"
+size = 11302051
+sha256 = "b026587abe0248b9d304fb99f3478fe0132b81eeedfe53544b50164ddd14628f"
+info = "el video de introduccion (E_R)"
+
+[[required]]
+file = "Movies/intro_F.wmv"
+size = 11366051
+sha256 = "570de114caa98a39a8f258f7197ca7f39711e983f859af3b367a2d94b95b0fe1"
+info = "el video de introduccion (F)"
+
+[[required]]
+file = "Movies/intro_G.wmv"
+size = 11478051
+sha256 = "9d70a9ecbc76e4c59076e24a8026857059fa34768c80f7c73694a348702203e4"
+info = "el video de introduccion (G)"
+
+[[required]]
+file = "Movies/intro_I.wmv"
+size = 11414051
+sha256 = "af5da26b42fca6188d74b0d617915a6cfd50a2e006971bfa8a1c2258de9d6cc2"
+info = "el video de introduccion (I)"
+
+[[required]]
+file = "Movies/intro_S.wmv"
+size = 11462051
+sha256 = "f90961df41232a81676137084fe76ea06cef1a31470367064a341632fe1cf6d6"
+info = "el video de introduccion (S)"
+
+[[required]]
+file = "Music/InGame1_Normal_Loop.ogg"
+size = 3252780
+sha256 = "593f9ec7c5ba5e16f6b11f126896a6b830d7bcf1f6ad924c562d0756660b7750"
+info = "the game's music (InGame1_Normal_Loop)"
+
+[[required]]
+file = "Music/InGame1_Special_Loop.ogg"
+size = 2645578
+sha256 = "92812052aa6e2ee55d61f070cb0fda3630c2458250e9b47cf2820a8f2e453185"
+info = "the game's music (InGame1_Special_Loop)"
+
+[[required]]
+file = "Music/InGame2_Normal_Loop.ogg"
+size = 2615158
+sha256 = "f93987ae9365df2e8492ebb779704fcc9bc9c7ca5a27e7ea0342e834b54ee557"
+info = "the game's music (InGame2_Normal_Loop)"
+
+[[required]]
+file = "Music/InGame2_Special_Loop.ogg"
+size = 2378680
+sha256 = "e17b00a0e9670f898cfc42ea430737240ffc4854891a34112152db48c74b05d9"
+info = "the game's music (InGame2_Special_Loop)"
+
+[[required]]
+file = "Music/InGame3_Normal_Loop.ogg"
+size = 2675296
+sha256 = "2ce3c16257a185d339894e287ffcefbb69a2115c1d085fa60cdfc2c3953022c7"
+info = "the game's music (InGame3_Normal_Loop)"
+
+[[required]]
+file = "Music/InGame3_Special_Loop.ogg"
+size = 2901591
+sha256 = "c73b20a687f01accdb662b1614ffb81c2e26d5cd9d18c49e6f1a1124579992a2"
+info = "the game's music (InGame3_Special_Loop)"
+
+[[required]]
+file = "Music/Lose1.ogg"
+size = 1037052
+sha256 = "e858beacdc1efc1aacc82773e72bac5c0f67ba9e9d15ef70d53102c2aeff18d1"
+info = "the game's music (Lose1)"
+
+[[required]]
+file = "Music/Lose2.ogg"
+size = 954848
+sha256 = "750f006a905311851b89dcc4f51a2f6c23da5ee0c33222618863685fff244f2f"
+info = "the game's music (Lose2)"
+
+[[required]]
+file = "Music/MainTheme1.ogg"
+size = 2103585
+sha256 = "71532604fbf6d0b26acd340f09641af22913d4f1a57d8143c17fd5d0ddc47097"
+info = "the game's music (MainTheme1)"
+
+[[required]]
+file = "Music/MainTheme2.ogg"
+size = 1507132
+sha256 = "e5b30630fbc155038a7a77529481504de75458761375790fa19adca8f44c632f"
+info = "the game's music (MainTheme2)"
+
+[[required]]
+file = "Music/MainTheme3.ogg"
+size = 1629399
+sha256 = "3045388992ece24508ccda8646f4f26225e0fab3bb2dd06fb87aa5ee516b2ca8"
+info = "the game's music (MainTheme3)"
+
+[[required]]
+file = "Music/Win1.ogg"
+size = 1033085
+sha256 = "723a19a867e439ad3fda8629fd126d4f6d4a1f11f0a69c9c417d85823ed82414"
+info = "the game's music (Win1)"
+
+[[required]]
+file = "Music/Win2.ogg"
+size = 982589
+sha256 = "34324d9c2dbfd39569ce25dda8b52f339031aa6d2d62fb9fb3e4e3652104d3d7"
+info = "the game's music (Win2)"
+
+# ---------------------------------------------------------------- Title Update #3 (--tu folder)
+#
+# The port uses the Title Update 0.0.4.3 executable: the executable part (default.xexp) and its WAD. The
+# folder's Update001.wad is the original, untouched; the port builds the final one from it and from your
+# PC data (step 4).
+
+[[tu]]
+file = "default.xexp"
+size = 3110912
+sha256 = "8df5f0ca543ec39c95ba353100c812f4338ea2b30b8019a76a73a45025874f81"
+info = "the executable part that applies Title Update #3"
+
+[[tu]]
+file = "Update001.wad"
+size = 958456
+sha256 = "df1255d4d9d4796a3bc4bd66c54249e1921e720ff2724b56d1fd04c123f9184b"
+info = "the data Title Update #3 brings (original, untouched)"
+
+# ---------------------------------------------------------------- PC version data (--pc folder)
+#
+# The port uses the Xbox 360 executable with the common data of the PC version: the game logic, the
+# decks, the campaign and the cards do not depend on the platform. Copy Data_Core.wad and Data_DLC_0004.wad from
+# your PC install (the game's Data folder) to any folder and pass it with --pc.
+
+[[pc]]
+file = "Data_Core.wad"
+size = 173713532
+sha256 = "095fd86e5537afc61472d0fe7b49430855783b19a816153e1aa75076ffbba14c"
+info = "the common data of the PC version of the game"
+
+[[pc]]
+file = "Data_DLC_0004.wad"
+size = 52700
+sha256 = "0429adc5232109113132bcd3105c8a901d382dbb4853ea90922b7c1f0d26d24b"
+info = "the PC version's expansion 1 data"
+
+# ---------------------------------------------------------------- downloadable content (--dlc folder)
+#
+# The 17 purchased packages, as the console leaves them in Content/0000000000000000/58410860/00000002/.
+# The port installs them at startup: they are not opened or modified here, only copied to dlc/.
+
+[[dlc]]
+file = "060AD1DD45E6EB5A56FB5C46A2578CFC6314C80A58"
+size = 57344
+sha256 = "aa330c5853cdf760ec81ba0e1a10ca2ce981486d665ea0d52ef634c6d73af77e"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "09314000486BF54F05D81128A8CD93A1864A71C258"
+size = 57344
+sha256 = "0e28db0167b5685f0d4ca965d272e056ccf53a5561e1d388953e6bead2189a05"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "23809BB8EE912B8D5F8EDCA76ACBC53DD463107158"
+size = 57344
+sha256 = "681d2fdc188b3fe40381079576e6221e05ba813f8dcd101a11e29ebdfd31a3bb"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "2ACCCA8576262AAE8635A2A799E110012BA6223558"
+size = 57344
+sha256 = "68ddb9bef6dc2967d2d4e5977c292f2619910c1c59d16b2887e47dd81ffd5182"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "333097C283DFB55959A60779B8BC92EF50C8926558"
+size = 57344
+sha256 = "4789952957909e1fd77e7735b1d18f6c15a2483c060c4a30e99aeb3145210a71"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "501CE01C5F865D3B1CEC0D2542101C0A92E3C53258"
+size = 532480
+sha256 = "cc5ef6d39525f5228b17c99aa66784fb1895f9d3f1a96d09234ba32d27a04efc"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "53E2723FEAD33D43F0B79A6A899D0E7CA207A9D358"
+size = 33718272
+sha256 = "909ec41b6bcbf9ad39574f85928408380a4462a891cef53c9923262c5b6c72e5"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "5B7BD43195040F36F06507F79D222E0F72E437D558"
+size = 57344
+sha256 = "e89e369f79b1aa4813133ac269ed24701734ecf365c8925ebe0a328316320151"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "81D4D19238298058AC5BD14114997222F1DE4B2D58"
+size = 34250752
+sha256 = "f3d83049c26a615da78a6b432341c39863fb595215edda21cb89f09a642d62e8"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "86D248D28398BF1409535D40FF32B7C91DBBAF4E58"
+size = 57344
+sha256 = "8ec52a2d002f9e119722edd815a3c36c8bbdc907d9e3339995f7816b56f4b169"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "9FD359DC8527A79A340242801766E6D79A9D834C58"
+size = 43683840
+sha256 = "e88f343c078593443f8c6333023071a5f04277215741686280b2557e2489435f"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "A0848FA2F53A372AB5F1F8D58B0E79EB920B004658"
+size = 57344
+sha256 = "1110f1d12797976fd8e2ec30ae99aab4d7a0a74f89134db8b641688c1508afa5"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "E90BCF5AACD05DD230DAF911A5A750157CD771D258"
+size = 57344
+sha256 = "96a7fa6d0f82b32522d1bf6ce2181ed941dc0f3be39aa66b703ca04104fb842b"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "EEC40B930EF5AF0CD60A20DEE3C6EC17E442801A58"
+size = 37924864
+sha256 = "a312065682006b83376d05287febad920dc66f21fa0a356698fe71841f5ab65c"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "F407D6BB452A6A15FC6FFB8918EF14EEF7E2F8A158"
+size = 425984
+sha256 = "b195a3f79e28fe7f9b2c0cfe5975df87e40898b12438073b0bccc01106d1db21"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "FB86453729FFD45BCE5630CA0613109151B36D3B58"
+size = 57344
+sha256 = "8f408515ba515c2ef1ec4db4831635b73498a02a5f0918cd5a773e9f7973050e"
+info = "purchased DLC package"
+
+[[dlc]]
+file = "FEE9AF5FBEA4CBB748E9D4ACF083ACDECEEAADDC58"
+size = 57344
+sha256 = "9198fc9bfa0f051b276c18dfd63c138a0f9a6502570d7175d1b37ed4c13e73bf"
+info = "purchased DLC package"
+
+# ---------------------------------------------------------------- menus (install/menus09.py)
+#
+# Magic 2009 does not use Lua: its screens are XML. These six are pulled from data.wad and patched here; the
+# sha256 is the one of the file the installer produces (the six are identical to the ones tested on the console).
+# The Language/Icons texts go in the Update001 tables (step 4, tools/opciones09.py).
+
+[[menu]]
+file = "BACKGROUND3D.XML"
+clase = "background3d"
+size = 7043
+sha256 = "67b9c4249d3d74e90534424e3c43dd872622a3fd2ae8196f857b5b4414fcbc65"
+info = "adds the Deck_Backing_Second button the TU executable looks for"
+
+[[menu]]
+file = "CAMPAIGN_PROGRESS_SOLO.XML"
+clase = "campaign_progress_solo"
+size = 23360
+sha256 = "2577bffa162607f0f9aed384217a7a52968148c317850ad5fba679738c948763"
+info = "the campaign progress screen receives the match list"
+
+[[menu]]
+file = "DATA.XML"
+clase = "data"
+size = 24221
+sha256 = "d86c1ba41b7e4c5f88e1d15ed9942662db1e1c61e1a7c1bcae1078861fd9d654"
+info = "declares the variables and textures the TU executable expects"
+
+[[menu]]
+file = "HELP_AND_OPTIONS.XML"
+clase = "help_and_options"
+size = 42166
+sha256 = "f2dcb67dc2c0f84ebf89ecd8cdebcdf92801a59231690cfd5e8c3d867ca9c0bd"
+info = "Language instead of My code and button icons, with their two screens"
+
+[[menu]]
+file = "MAINMENU.XML"
+clase = "mainmenu"
+size = 26480
+sha256 = "ac5d3161dc77acff42fb0ebf4a90cc40416cc48b55925f92faef9aa4aada0725"
+info = "menu principal sin Xbox Live, logros, tienda ni Mentor"
+
+[[menu]]
+file = "SINGLEPLAYER.XML"
+clase = "singleplayer"
+size = 17862
+sha256 = "a6123aaebd78ff55ebdb3d777ee20e82dc5e1c0df20f71daa1c54dac0e33336b"
+info = "menu de un jugador sin Desafios (formato XYL pendiente)"

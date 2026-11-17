@@ -1,0 +1,32 @@
+# ReXGlue recompilation manifest for Magic: The Gathering - Duels of the Planeswalkers (XBLA 2009, title
+# 58410860, default.xex) with its Title Update #3.
+#
+# Run tools/codegen.ps1 (Windows): it calls `rexglue codegen mtg09_manifest.toml` and the post-codegen steps. The
+# project name sets the prefix of everything generated: generated/default/mtg09_{init,pch,funcs}.h,
+# mtg09_recomp.N.cpp, and the CMake target mtg09_recomp built by CMakeLists.txt.
+#
+# default.xex (tools/xexinfo.py): image base 0x82000000, entry point 0x824C7A30, image size 0xD20000, version
+# 0.0.1.3, original PE name Xylophone.exe, XDK 2.0.7645 (all the D3D9/D3DX9/XGRAPHC/XONLINE/XAUD/X3DAUD/XACT/
+# XMEDIA/XCAM code is static in it). It imports only xam.xex and xboxkrnl.exe.
+# game/default.xexp next to it is the Title Update #3 (version 0.0.4.3, image 0xE10000): the SDK applies it by
+# itself, both when generating code and when running the game, so the C++ of this manifest is the updated code
+# (the log says "XEX patch applied successfully: base version: 0.0.1.3, new version: 0.0.4.3"). Addresses of
+# the unupdated binary (work/default.img, port/*.toml) do not match this generated code: app/overrides.toml is
+# in updated-image addresses (tools/overrides_t1.py translated them with tools/tu_dir.py).
+
+[project]
+name = "mtg09"
+sdk_version = "0.10.0"
+# Your own game files: the extracted XBLA package (assets/game_root, a junction to ../game), with default.xex,
+# default.xexp and the .wad files at its root. Nothing from the game is distributed with this project.
+game_root = "../assets/game_root"
+
+[entrypoint]
+file_path = "../assets/game_root/default.xex"
+out_directory_path = "generated/default"
+
+# The includes are processed before this table, so whatever is set here overrides what is included.
+#   overrides.toml       written by hand: code the automatic function discovery misses, each with its evidence
+#   perf_overrides.toml  code generation options for speed (registers as C++ locals, ...); the same generated code
+#                        serves the PC and the Switch builds.
+includes = ["overrides.toml", "perf_overrides.toml"]
