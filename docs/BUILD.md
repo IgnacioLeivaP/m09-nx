@@ -128,7 +128,7 @@ py -3 tools/make_release_zip.py --version v1.1.0
 `check_clean` looks only at what Git would publish (`input/`, `output/`, `deps/` and the downloaded
 SDK libraries are ignored) and fails on game data, generated code, personal paths or files that
 match the game's. The ZIP goes to `../work/release/`, outside the public tree, and never contains a
-prebuilt NRO or game assets.
+prebuilt NRO or game assets. Keep [VALIDATION.md](VALIDATION.md) current.
 
 ## Adding another game of the saga
 

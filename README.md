@@ -23,6 +23,9 @@ copy of the Xbox 360 game **and** of the PC version of the same game (the update
 executable reads its decks, campaigns and cards from the PC data). No game data, generated
 code, shaders or NRO is distributed here.
 
+Tested: a fresh clone built with the steps below runs on the Switch
+([validation](docs/VALIDATION.md)).
+
 ## Start here
 
 In short: install the programs once, put your game files in `input`, double-click
@@ -129,7 +132,8 @@ campaigns, copy that `shader_capture` folder into `input`, double-click `build.b
 `build.bat` runs `py -3 install\install.py` and passes its arguments on. Useful options:
 `--check` (only check programs and files), `--name`, `--icon`, `--input`, `--out`,
 `--captures <folder>`, `--jobs N`, `--redo <step>` and `--list-steps`; see `--help`.
-Technical details of every step: [docs/BUILD.md](docs/BUILD.md).
+Technical details of every step: [docs/BUILD.md](docs/BUILD.md); what was checked on a clean
+installation: [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ## Layout and licenses
 
