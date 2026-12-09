@@ -599,8 +599,10 @@ if(REXGLUE_PLATFORM_SWITCH)
     elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../out/icon_dev.jpg")
         set(_mtg09_icon ICON "${CMAKE_CURRENT_SOURCE_DIR}/../out/icon_dev.jpg")
     endif()
+    # The name is the user's choice (settings.ini, `install.py --name`); the author is always Nispero.
+    set(MTG09_NRO_NAME "Magic 2009" CACHE STRING "Name shown in the Homebrew Menu")
     rexglue_switch_add_nro(mtg09
-        NAME "Magic 2009"
+        NAME "${MTG09_NRO_NAME}"
         AUTHOR "Nispero"
         VERSION "${MTG09_VERSION}"
         ${_mtg09_icon})

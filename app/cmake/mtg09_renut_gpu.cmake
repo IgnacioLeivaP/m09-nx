@@ -20,7 +20,7 @@ endif()
 
 # Renut's XenosRecomp is built as an ExternalProject (gpu.cmake): it gets this build's whole host toolchain.
 set(BANJO_RENUT_XENOS_RECOMP_ARGS "")
-foreach(_mtg09_var CMAKE_C_COMPILER_TARGET CMAKE_CXX_COMPILER_TARGET CMAKE_LINKER_TYPE CMAKE_C_FLAGS CMAKE_CXX_FLAGS
+foreach(_mtg09_var CMAKE_MAKE_PROGRAM CMAKE_C_COMPILER_TARGET CMAKE_CXX_COMPILER_TARGET CMAKE_LINKER_TYPE CMAKE_C_FLAGS CMAKE_CXX_FLAGS
                      CMAKE_AR CMAKE_RC_COMPILER CMAKE_MT)
     if(DEFINED ${_mtg09_var} AND NOT "${${_mtg09_var}}" STREQUAL "")
         list(APPEND BANJO_RENUT_XENOS_RECOMP_ARGS "-D${_mtg09_var}=${${_mtg09_var}}")

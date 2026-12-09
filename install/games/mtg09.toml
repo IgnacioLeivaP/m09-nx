@@ -12,9 +12,10 @@ sd_folder = "mtg09"
 pack_name = "game_root"
 sdk_min = "0.10.0"
 
-# The code generator (ReXGlue) and the profile it was generated with, for the port's [enhancements] line.
+# The code generator (ReXGlue) and the profile it was generated with, for the port's [enhancements] line. The NRO
+# checked on the console was built from the plain generated code (no tools/post_codegen.py passes).
 codegen_manifest = "mtg09_manifest.toml"
-codegen_profile = "optimised+perf"
+codegen_profile = "optimised"
 codegen_env = ["REX_MAX_JUMP_TABLE_ENTRIES=4096"]
 
 # The Xenos shaders come from the executable image the code generator leaves at out/default_image.bin
@@ -25,6 +26,13 @@ shader_source = "image"
 # is a different one, the WAD comes out different and the installer says so and continues.
 update001_size = 130828304
 update001_sha256 = "a018e6551a81a7a93a65b4c2a18a02ae4b6dc153ba5deef151c1f83eb60ac50e"
+
+# The Xbox 360 packages as they come (build.bat finds them in input/ by size and SHA256 and extracts them):
+# the XBLA game (58410860\000D0000\B7CD776A...58) and the Title Update #3 (TU_1C42230_000010C000000.0000000000103).
+base_package_size = 294555648
+base_package_sha256 = "8bc1e1a969533261ef1e157f45fe978c5bce25390da12053ede6417b4d930c9e"
+tu_package_size = 4149248
+tu_package_sha256 = "71cebde0628cb7855e2b9e9cd8042816d6b3e663afcfb0ec665b7535856e4e13"
 
 # ---------------------------------------------------------------- files of your copy (--data folder)
 

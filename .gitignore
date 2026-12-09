@@ -85,8 +85,16 @@ desktop.ini
 # dependencias de app/ que van aparte (--thirdparty), nunca en el repositorio
 app/thirdparty/
 # el SDK si va en el repositorio (sdk/), pero sus bibliotecas grandes se bajan con
-# install/fetch_thirdparty.py: si alguna vez se clonan ahi, que no entren
-sdk/thirdparty/FFmpeg/
+# tools/fetch_thirdparty.py: si alguna vez se clonan ahi, que no entren
+# FFmpeg comes from tools/fetch_thirdparty.py; only the fork's own changes are kept here (LGPL-2.1).
+sdk/thirdparty/FFmpeg/*
+!sdk/thirdparty/FFmpeg/config.h
+!sdk/thirdparty/FFmpeg/config_switch_aarch64.h
+!sdk/thirdparty/FFmpeg/config_masseffect_wmv3.h
+!sdk/thirdparty/FFmpeg/libavcodec/
+sdk/thirdparty/FFmpeg/libavcodec/*
+!sdk/thirdparty/FFmpeg/libavcodec/fft_template.c
+!sdk/thirdparty/FFmpeg/libavcodec/mdct_template.c
 sdk/thirdparty/catch2/
 sdk/thirdparty/fmt/
 sdk/thirdparty/glslang/
@@ -103,3 +111,9 @@ sdk/thirdparty/vulkan-headers/
 sdk/thirdparty/vulkan-loader/
 sdk/thirdparty/vulkan-memory-allocator/
 sdk/thirdparty/xxHash/
+# lo del usuario y lo que genera build.bat: nunca en el repositorio
+/input/*
+!/input/README.txt
+/output/
+/deps/
+.fetched

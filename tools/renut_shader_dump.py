@@ -47,6 +47,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--image', required=True)
     ap.add_argument('--dumps', nargs='*', default=[])
+    ap.add_argument('--wads', nargs='*', default=[], help='folders whose .wad files are searched for .SHA shader '
+                    'containers (the game data: most of its shaders live there, not in the executable)')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -63,6 +65,28 @@ def main():
         if not os.path.exists(path):
             open(path, 'wb').write(blob)
         found[kind] += 1
+    from_wads = 0
+    if a.wads:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import wad12
+        for folder in a.wads:
+            for root, _, files in os.walk(folder):
+                for fn in sorted(files):
+                    if not fn.lower().endswith('.wad'):
+                        continue
+                    for inner, data in wad12.leer(os.path.join(root, fn))[0].items():
+                        if not inner.upper().endswith('.SHA'):
+                            continue
+                        for h in find_shader_headers(data):
+                            virt, phys = struct.unpack_from('>II', data, h + 4)
+                            blob = data[h:h + virt + phys]
+                            if len(blob) != virt + phys:
+                                continue
+                            kind = 'vs' if struct.unpack_from('>I', data, h)[0] & 1 else 'ps'
+                            path = os.path.join(a.out, '%s_%s.bin' % (kind, xxhash.xxh3_64_hexdigest(blob)))
+                            if not os.path.exists(path):
+                                open(path, 'wb').write(blob)
+                                from_wads += 1
     copied = 0
     for folder in a.dumps:
         if not os.path.isdir(folder):
@@ -74,8 +98,8 @@ def main():
                     open(dst, 'wb').write(open(os.path.join(folder, name), 'rb').read())
                     copied += 1
     total = len([n for n in os.listdir(a.out) if n.endswith('.bin')])
-    print('renut_shader_dump: %d vertex and %d pixel shader containers in the image; %d copied from run dumps; %d in %s'
-          % (found['vs'], found['ps'], copied, total, a.out))
+    print('renut_shader_dump: %d vertex and %d pixel shader containers in the image; %d new from the game WADs; '
+          '%d copied from run dumps; %d in %s' % (found['vs'], found['ps'], from_wads, copied, total, a.out))
 
 
 if __name__ == '__main__':

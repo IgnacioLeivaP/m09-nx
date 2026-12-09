@@ -31,7 +31,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import renut_port_shaders  # noqa: E402
 
 
 def package(glsl_dir, names, out_dir):

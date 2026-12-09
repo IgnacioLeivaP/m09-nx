@@ -39,7 +39,7 @@ def _load_fnv_c():
     lib = os.path.join(root, 'out', 'tools', 'fnv64' + ('.dll' if os.name == 'nt' else '.so'))
     if not os.path.exists(lib):
         os.makedirs(os.path.dirname(lib), exist_ok=True)
-        candidates = [os.environ.get('MTG09_LLVM') and os.path.join(os.environ['MTG09_LLVM'], 'bin', 'clang.exe'),
+        candidates = [os.environ.get('MTG09_CLANG'), os.environ.get('MTG09_LLVM') and os.path.join(os.environ['MTG09_LLVM'], 'bin', 'clang.exe'),
                       os.path.join(root, '..', '_tools', 'llvm', 'bin', 'clang.exe'),
                       shutil.which('clang'), shutil.which('gcc'), shutil.which('cc')]
         for cc in [c for c in candidates if c and os.path.exists(c)]:
@@ -110,6 +110,7 @@ def build(folder, out_dir):
 
     data_checksum = FNV_BASIS
     t0 = time.time()
+    os.makedirs(os.path.dirname(os.path.abspath(pack_path)), exist_ok=True)
     with open(pack_path + '.tmp', 'wb') as out:
         out.write(b'\0' * 40)
         pos, done, last = 40, 0, -1
